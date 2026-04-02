@@ -50,7 +50,7 @@ export default function Hero() {
               <span style={{ color: '#fff', fontWeight: 700 }}>Sohail.</span>
             </motion.p>
 
-            {/* "Building Intelligent" */}
+            {/* "Exploring the Power of" */}
             <motion.p
               initial={{ opacity: 0, x: -35 }}
               animate={{ opacity: 1, x: 0 }}
@@ -64,11 +64,11 @@ export default function Hero() {
                 fontFamily: "'Space Grotesk', sans-serif",
               }}
             >
-              Building{' '}
-              <span style={{ color: '#fff', fontWeight: 700 }}>Intelligent</span>
+              Exploring the{' '}
+              <span style={{ color: '#fff', fontWeight: 700 }}>Power of</span>
             </motion.p>
 
-            {/* "Data-Driven Applications." */}
+            {/* "Data & Artificial Intelligence." */}
             <motion.p
               initial={{ opacity: 0, x: -35 }}
               animate={{ opacity: 1, x: 0 }}
@@ -82,7 +82,7 @@ export default function Hero() {
                 fontFamily: "'Space Grotesk', sans-serif",
               }}
             >
-              Data-Driven Applications.
+              Data & Artificial Intelligence.
             </motion.p>
 
             {/* Status badge */}

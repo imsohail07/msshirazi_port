@@ -19,10 +19,10 @@ import Contact from './components/Contact'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* ---------- Custom Glowing Cursor ---------- */
+/* ---------- Professional Animated Cursor ---------- */
 function GlowCursor() {
   const cursorRef = useRef(null)
-  const trailRef = useRef(null)
+  const ringRef = useRef(null)
 
   useEffect(() => {
     const move = (e) => {
@@ -30,29 +30,87 @@ function GlowCursor() {
         cursorRef.current.style.left = `${e.clientX}px`
         cursorRef.current.style.top = `${e.clientY}px`
       }
-      if (trailRef.current) {
-        trailRef.current.style.left = `${e.clientX}px`
-        trailRef.current.style.top = `${e.clientY}px`
+      if (ringRef.current) {
+        ringRef.current.style.left = `${e.clientX}px`
+        ringRef.current.style.top = `${e.clientY}px`
       }
     }
+
+    const handleMouseOver = (e) => {
+      // Check if hovering over clickable elements
+      if (e.target.closest('a, button, input, textarea, .project-card')) {
+        ringRef.current?.classList.add('cursor-hover')
+        cursorRef.current?.classList.add('cursor-hover')
+      } else {
+        ringRef.current?.classList.remove('cursor-hover')
+        cursorRef.current?.classList.remove('cursor-hover')
+      }
+    }
+
+    const handleMouseDown = () => ringRef.current?.classList.add('cursor-active')
+    const handleMouseUp = () => ringRef.current?.classList.remove('cursor-active')
+
     window.addEventListener('mousemove', move)
-    return () => window.removeEventListener('mousemove', move)
+    window.addEventListener('mouseover', handleMouseOver)
+    window.addEventListener('mousedown', handleMouseDown)
+    window.addEventListener('mouseup', handleMouseUp)
+
+    return () => {
+      window.removeEventListener('mousemove', move)
+      window.removeEventListener('mouseover', handleMouseOver)
+      window.removeEventListener('mousedown', handleMouseDown)
+      window.removeEventListener('mouseup', handleMouseUp)
+    }
   }, [])
 
   return (
     <>
-      <div
-        ref={cursorRef}
-        className="fixed pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white mix-blend-difference hidden md:block"
-      />
-      <div
-        ref={trailRef}
-        className="fixed pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full hidden md:block"
-        style={{
-          background: 'radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%)',
-          transition: 'left 0.12s ease-out, top 0.12s ease-out',
-        }}
-      />
+      <style>{`
+        .prof-cursor-dot {
+          position: fixed;
+          top: 0; left: 0;
+          width: 5px; height: 5px;
+          border-radius: 50%;
+          background: #fff;
+          pointer-events: none;
+          z-index: 9999;
+          transform: translate(-50%, -50%);
+          transition: opacity 0.2s ease, width 0.2s, height 0.2s;
+          mix-blend-mode: difference;
+        }
+        .prof-cursor-ring {
+          position: fixed;
+          top: 0; left: 0;
+          width: 32px; height: 32px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.4);
+          pointer-events: none;
+          z-index: 9998;
+          transform: translate(-50%, -50%);
+          transition: left 0.15s ease-out, top 0.15s ease-out, width 0.2s ease, height 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+        }
+        
+        .prof-cursor-dot.cursor-hover {
+          opacity: 0;
+        }
+        .prof-cursor-ring.cursor-hover {
+          width: 48px; height: 48px;
+          background: rgba(255, 255, 255, 0.08);
+          border-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(2px);
+          transform: translate(-50%, -50%) scale(1.05);
+        }
+        .prof-cursor-ring.cursor-active {
+          transform: translate(-50%, -50%) scale(0.85);
+          background: rgba(255, 255, 255, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+          .prof-cursor-dot, .prof-cursor-ring { display: none !important; }
+        }
+      `}</style>
+      <div ref={cursorRef} className="prof-cursor-dot hidden md:block" />
+      <div ref={ringRef} className="prof-cursor-ring hidden md:block" />
     </>
   )
 }
