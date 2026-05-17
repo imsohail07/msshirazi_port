@@ -207,7 +207,7 @@ export default function Achievements() {
                   fontSize: '13px', fontWeight: 600,
                   color: 'rgba(255,255,255,0.75)',
                   marginBottom: '4px',
-                  textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '11px',
+                  textTransform: 'uppercase', letterSpacing: '0.1em',
                 }}>
                   {item.label}
                 </p>

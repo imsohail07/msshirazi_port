@@ -17,12 +17,6 @@ const VIOLET_SPECTRUM = [
   '#aa00ff', '#cc44ff', '#ff44dd', '#ff00aa',
 ]
 
-function lerpColor(a, b, t) {
-  const ca = new THREE.Color(a)
-  const cb = new THREE.Color(b)
-  return ca.lerp(cb, t)
-}
-
 function getStrandColor(palette, t) {
   const len = palette.length
   const i = Math.floor(((t % 1 + 1) % 1) * len)
@@ -71,8 +65,7 @@ function makeTextTexture(text, color) {
 }
 
 /* ─── DNA Strand (one helix) ─── */
-function HelixStrand({ phaseOffset, palette, children }) {
-  const groupRef = useRef()
+function HelixStrand({ phaseOffset, palette }) {
   const SEGS = 200
   const TURNS = 2.5
   const HEIGHT = 13

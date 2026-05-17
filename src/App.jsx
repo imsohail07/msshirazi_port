@@ -16,6 +16,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
+import Chatbot from './components/Chatbot'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -184,6 +185,8 @@ function App() {
         <SectionSpacer />
         <Contact />
       </main>
+
+      <Chatbot />
     </>
   )
 }
